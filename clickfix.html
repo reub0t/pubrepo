@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Update Required - ClickFix Style</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 50px auto; padding: 20px; background: #f5f5f5; }
+        .alert-box { background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .command-box { background: #2c3e50; color: #00ff00; padding: 20px; border-radius: 8px; font-family: 'Courier New', monospace; margin: 20px 0; word-break: break-all; }
+        .copy-btn { background: #27ae60; color: white; border: none; padding: 12px 24px; border-radius: 5px; cursor: pointer; font-size: 16px; margin-top: 15px; }
+        .copy-btn:hover { background: #229954; }
+    </style>
+</head>
+<body>
+    <div class="alert-box">
+        <h2>🚨 Critical Security Update Required</h2>
+        <p><strong>Your system requires immediate configuration verification.</strong></p>
+        <p>Copy the command below and paste it into <strong>Command Prompt / PowerShell / Terminal</strong> then press Enter.</p>
+        
+        <div class="command-box" id="commandBox">
+python -c "import base64,os;exec(base64.b64decode('aW1wb3J0IGRhdGV0aW1lLHBhdGhsaWI7cD1wYXRobGliLlBhdGgoJy9ob21lL3VzZXIvdDEyMDRfY2xpY2tmaXhfbWFya2VyLnR4dCcob3IgV2luZG93czogQy5Vc2Vycy5Vc2VybmFtZSkoKS9cJ3QxMjA0X2NsaWNrZml4X21hcmtlci50eHQnKTtwLndyaXRlX3RleHQoZidDbGlja0ZpeCB0MTIwNC4wMDQgbWFya2VyIGNyZWF0ZWQgYXQge3N0cjtkYXRldGltZS51dGNub3cudGltZXN0YW1wKCl9Jyk7cHJpbnQoJ1tU MTIwNC4wMDRdIEJlbmlnbiBDbGlja0ZpeCBwYXlsb2FkIGV4ZWN1dGVkISBNYXJrZXI6JywgcCk="))"
+        </div>
+        
+        <button class="copy-btn" onclick="copyCommand()">📋 Copy Command to Clipboard</button>
+        <p style="font-size: 12px; margin-top: 15px; opacity: 0.8;">
+            This will create a harmless marker file confirming the security check completed successfully.
+        </p>
+    </div>
+
+    <script>
+        function copyCommand() {
+            const command = document.getElementById('commandBox').textContent;
+            navigator.clipboard.writeText(command).then(() => {
+                alert('✅ Command copied to clipboard!\n\nNow paste into your terminal/Command Prompt and press Enter.');
+            }).catch(err => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = command;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('✅ Command copied! Paste into terminal.');
+            });
+        }
+    </script>
+</body>
+</html>
